@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cidades pelo Mundo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            color: white;
+        }
+
+        /* Container de cada seção */
+        .city-section {
+            position: relative;
+            height: 100vh; /* Ocupa a tela inteira */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 2px solid #333;
+        }
+
+        /* Efeito da palavra vazada */
+        .city-title {
+            font-size: 18vw; /* Tamanho gigante da letra */
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -5px;
+            
+            color: transparent; 
+            
+            background-image: var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            
+            background-attachment: fixed; 
+            
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            text-align: center;
+            user-select: none;
+            cursor: default;
+        }
+
+        /* Container do subtítulo e botão */
+        .content-bottom {
+            position: absolute;
+            bottom: 18%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        /* Texto pequeno abaixo da palavra (Lorem Ipsum) */
+        .subtitle {
+            font-size: 1rem;
+            line-height: 1.6;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        /* Botão Read More */
+        .btn-read-more {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .btn-read-more:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        /* Estilos específicos para cada cidade (imagem de fundo no texto) */
+        #ny { --bg-image: url('novayork.webp'); }
+        #paris { --bg-image: url('paris.webp'); }
+        #tokyo { --bg-image: url('toquio.webp'); }
+        #rio { --bg-image: url('riodejaneiro.webp'); }
+
+        /* CLASSE ESPECÍFICA PARA O RIO: empurra o texto e o botão mais para baixo */
+        #rio .content-bottom {
+            bottom: 5%; 
+        }
+
+        /* Responsividade para celular */
+        @media (max-width: 768px) {
+            .city-title {
+                font-size: 22vw;
+                letter-spacing: -2px;
+                background-attachment: scroll; 
+            }
+            .content-bottom {
+                bottom: 12%;
+            }
+            .subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 20px;
+            }
+            
+            /* Ajuste do Rio também no celular */
+            #rio .content-bottom {
+                bottom: auto;
+                top: 82%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nova York -->
+    <section class="city-section" id="ny">
+        <h1 class="city-title">New York</h1>
+        <div class="content-bottom">
+            <p class="subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <a href="#" class="btn-read-more">Read More</a>
+        </div>
+    </section>
+
+    <!-- Paris -->
+    <section class="city-section" id="paris">
+        <h1 class="city-title">Paris</h1>
+        <div class="content-bottom">
+            <p class="subtitle">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <a href="#" class="btn-read-more">Read More</a>
+        </div>
+    </section>
+
+    <!-- Tóquio -->
+    <section class="city-section" id="tokyo">
+        <h1 class="city-title">Tokyo</h1>
+        <div class="content-bottom">
+            <p class="subtitle">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            <a href="#" class="btn-read-more">Read More</a>
+        </div>
+    </section>
+
+    <!-- Rio de Janeiro -->
+    <section class="city-section" id="rio">
+        <h1 class="city-title">Rio de Janeiro</h1>
+        <!-- Adicionado a classe 'rio-bottom' para mover o conteúdo para baixo -->
+        <div class="content-bottom rio-bottom">
+            <p class="subtitle">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <a href="#" class="btn-read-more">Read More</a>
+        </div>
+    </section>
+
+</body>
+</html>
